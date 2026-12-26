@@ -4,7 +4,7 @@ A real-time cricket match centre: live scoreboard, ball-by-ball feed with commen
 
 **Stack:** MongoDB, Express, React, Node.js, with `ws` for WebSockets. Redis is optional, for more than one server.
 
-Live link: _add yours here_
+Live link: https://krikbuzz-live-3s9g.onrender.com
 
 ## Run it
 
