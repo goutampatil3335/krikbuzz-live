@@ -1,0 +1,18 @@
+# Two servers sharing one MongoDB and one Redis (G1).
+# Open http://localhost:8001 and http://localhost:8002: same match, same chat.
+x-app: &app
+  build: .
+  environment:
+    MONGODB_URI: mongodb://mongo:27017/krikbuzz
+    REDIS_URL: redis://redis:6379
+    JWT_SECRET: local-only-secret-local-only-secret
+    ADMIN_EMAIL: admin@example.com
+    ADMIN_PASSWORD: local-admin
+    GROQ_API_KEY: ${GROQ_API_KEY:-}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  depends_on: [mongo, redis]
+services:
+  app1: {<<: *app, ports: ["8001:8000"]}
+  app2: {<<: *app, ports: ["8002:8000"]}
+  mongo: {image: "mongo:8"}
+  redis: {image: "redis:7-alpine"}
